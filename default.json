@@ -8,11 +8,15 @@
     "security:minimumReleaseAgeNpm",
     ":maintainLockFilesWeekly",
     "group:allNonMajor",
-    ":semanticCommitTypeAll(chore)"
+    ":semanticCommitTypeAll(chore)",
+    ":disableDependencyDashboard"
   ],
   "meteor": {
     "enabled": false
   },
+  "schedule": [
+    "before 5am on monday"
+  ],
   "minimumReleaseAge": "1 day",
   "rangeStrategy": "bump",
   "npm": {
@@ -31,17 +35,17 @@
       ],
       "automerge": false,
       "schedule": [
-        "after 1am and before 5am"
+        "after 1am and before 5am on monday"
       ],
       "automergeSchedule": [
-        "after 2am and before 5am"
+        "after 2am and before 5am on monday"
       ]
     },
     {
       "matchManagers": ["github-actions"],
       "groupName": "github-actions",
       "schedule": [
-        "after 2am and before 3am"
+        "after 2am and before 5am on monday"
       ]
     }
   ]
